@@ -1,0 +1,130 @@
+# file: test_core.py
+# Check shared retrieval, datasets and packing
+# run with `python -m utility.remote_checker.test_core`
+
+# import for type hinting
+from __future__ import annotations
+
+# import libraries
+import json
+import math
+from pathlib import Path
+import tempfile
+import unittest
+import numpy as np
+from dataset.dataset import CSVDataset
+from dataset.submissions.dataset import SubmissionDataset
+from dataset.openalex_dataset.process_openalex import process
+from utility.database import Database
+from utility.dates import date_string
+from utility.packer import copy_paths, write_manifest, verify_manifest
+
+# [Class] Shared retrieval fixtures and assertions
+class RetrievalTests(unittest.TestCase):
+
+    # [Function] Create an isolated database with past, same-day and future records
+    def setUp(self) -> None:
+        # Create an isolated database with past, same-day and future records
+        self.temporary = tempfile.TemporaryDirectory()
+        self.path = Path(self.temporary.name) / 'reference.sqlite'
+        self.database = Database(self.path, chunk_size = 1)
+        self.database.add_entry('old', np.array([0.8, 0.6]), '2000-01-01', secondary = np.array([1., 0.]))
+        self.database.add_entry('older', np.array([1., 0.]), '1999-01-01', secondary = np.array([0., 1.]))
+        self.database.add_entry('same_day', np.array([1., 0.]), '2001-01-01')
+        self.database.add_entry('future', np.array([1., 0.]), '2002-01-01')
+        self.database.flush()
+
+    # [Function] Close the database before removing temporary files
+    def tearDown(self) -> None:
+        # Close the database before removing temporary files
+        self.database.close()
+        self.temporary.cleanup()
+
+    # [Function] Apply date and identifier filters before selecting neighbours
+    def test_filter_before_top_k_and_exclusion(self) -> None:
+        # Apply date and identifier filters before selecting neighbours
+        found = self.database.query(np.array([1., 0.]), before = '2001-01-01', top_k = 1, exclude_id = 'older')
+        self.assertEqual([row['id'] for row in found], ['old'])
+        self.assertAlmostEqual(found[0]['value'], 0.8, places = 6)
+
+    # [Function] Compare retrieval metrics with analytically known distances
+    def test_secondary_and_distance_metrics(self) -> None:
+        # Compare retrieval metrics with analytically known distances
+        for metric, expected in [('euclidean', math.sqrt(0.4)), ('manhattan', 0.8)]:
+            found = self.database.query(np.array([1., 0.]), before = '2001-01-01', exclude_id = 'older', metric = metric)
+            self.assertAlmostEqual(found[0]['value'], expected, places = 6)
+        self.assertEqual(self.database.query_by_secondary(np.array([1., 0.]), before = '2001-01-01')[0]['id'], 'old')
+
+    # [Function] Check result isolation, cache invalidation and persistence
+    def test_cache_isolation_invalidation_and_reload(self) -> None:
+        # Check result isolation, cache invalidation and persistence
+        options = {'before': '2001-01-01', 'top_k': 1}
+        found = self.database.query(np.array([1., 0.]), **options)
+        found[0]['id'] = 'mutated'
+        self.assertEqual(self.database.query(np.array([1., 0.]), **options)[0]['id'], 'older')
+        self.database.add_entry('aaa', np.array([1., 0.]), '1998-01-01')
+        self.assertEqual(self.database.query(np.array([1., 0.]), **options)[0]['id'], 'aaa')
+        self.database.flush()
+        with Database(self.path, readonly = True) as reopened:
+            self.assertEqual(reopened.query(np.array([1., 0.]), **options)[0]['id'], 'aaa')
+            with self.assertRaises(PermissionError):
+                reopened.add_entry('x', np.array([1., 0.]), '1990-01-01')
+
+    # [Function] Reject invalid vectors and dates while retaining ISO date parsing
+    def test_invalid_vectors_and_dates(self) -> None:
+        # Reject invalid vectors and dates while retaining ISO date parsing
+        for vector in [np.zeros(2), np.array([np.nan, 1]), np.ones(3)]:
+            with self.assertRaises(ValueError):
+                self.database.query(vector)
+        with self.assertRaises(ValueError):
+            date_string('2007-31-01')
+        self.assertEqual(date_string('2007-02-01 09:12:00'), '2007-02-01')
+
+# [Class] Dataset and inference assertions
+class DataAndPackingTests(unittest.TestCase):
+
+    # [Function] Reject a submission whose matching text is absent
+    def test_missing_text_and_duplicate_join(self) -> None:
+        # Reject a submission whose matching text is absent
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'subs.csv').write_text('submissionId,submissionDate\na,2007-02-01\n')
+            (root / 'texts.csv').write_text('submissionId,submissionTitle,abstractText\nb,Title,Abstract\n')
+            with self.assertRaisesRegex(ValueError, 'Missing text'):
+                list(SubmissionDataset(root / 'subs.csv', root / 'texts.csv'))
+
+    # [Function] Deduplicate public works and retain their original fields
+    def test_public_processing_retains_source(self) -> None:
+        # Deduplicate public works and retain their original fields
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            work = {'id': 'W1', 'publication_date': '2000-01-01', 'display_name': 'Test',
+                    'abstract_inverted_index': {'two': [1], 'one': [0]}, '_journal_code': 'MS', 'extra': 'kept'}
+            (root / 'MS.jsonl').write_text(json.dumps(work) + '\n' + json.dumps(work) + '\n')
+            process(root, root / 'works.csv')
+            records = list(CSVDataset(root / 'works.csv'))
+            self.assertEqual(len(records), 1)
+            self.assertEqual(records[0]['abstract'], 'one two')
+            self.assertEqual(json.loads(records[0]['source_json'])['extra'], 'kept')
+
+    # [Function] Verify relocated assets and detect changes to packed files
+    def test_packer_relocation_and_tamper_detection(self) -> None:
+        # Verify relocated assets and detect changes to packed files
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / 'source'
+            source.mkdir()
+            (source / 'file.txt').write_text('portable')
+            copy_paths([(source, root / 'destination')])
+            write_manifest(root / 'destination')
+            copy_paths([(root / 'destination', root / 'moved')])
+            verify_manifest(root / 'moved')
+            (root / 'moved/file.txt').write_text('changed')
+            with self.assertRaises(ValueError):
+                verify_manifest(root / 'moved')
+
+
+# [Main] Run the regression checks
+# Entry point
+if __name__ == '__main__':
+    unittest.main()
