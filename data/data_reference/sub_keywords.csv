@@ -1,0 +1,69 @@
+submissionId,attributeId,attributeName,attributeCategory,attributeCategory2,year
+SUB-2010-009,KW004,Institutional Theory,Theoretical Perspective,Institutions,2006
+SUB-2010-009,KW007,Teams,Topic Areas,Workgroups,2006
+SUB-2010-009,KW010,Sustainability,Topic Areas,Environmental Sustainability,2010
+SUB-2010-009,KW011,Leadership,Topic Areas,Leadership,2006
+SUB-2010-009,KW013,Sensemaking,Theoretical Perspective,Cognition,2006
+SUB-2010-009.R1,KW004,Institutional Theory,Theoretical Perspective,Institutions,2006
+SUB-2010-009.R1,KW007,Teams,Topic Areas,Workgroups,2006
+SUB-2010-009.R1,KW010,Sustainability,Topic Areas,Environmental Sustainability,2010
+SUB-2010-009.R1,KW011,Leadership,Topic Areas,Leadership,2006
+SUB-2010-009.R1,KW013,Sensemaking,Theoretical Perspective,Cognition,2006
+SUB-2011-006,KW001,Qualitative Methods,Research Methods,Qualitative,2006
+SUB-2011-006,KW004,Institutional Theory,Theoretical Perspective,Institutions,2006
+SUB-2011-006,KW013,Sensemaking,Theoretical Perspective,Cognition,2006
+SUB-2011-006,KW014,Organizational Change,Topic Areas,Change,2006
+SUB-2011-006,KW015,AI and Analytics,Topic Areas,Technology,2020
+SUB-2011-006.R1,KW001,Qualitative Methods,Research Methods,Qualitative,2006
+SUB-2011-006.R1,KW004,Institutional Theory,Theoretical Perspective,Institutions,2006
+SUB-2011-006.R1,KW013,Sensemaking,Theoretical Perspective,Cognition,2006
+SUB-2011-006.R1,KW014,Organizational Change,Topic Areas,Change,2006
+SUB-2011-006.R1,KW015,AI and Analytics,Topic Areas,Technology,2020
+SUB-2012-003,KW002,Quantitative Methods,Research Methods,Quantitative,2006
+SUB-2012-003,KW003,Field Experiments,Research Methods,Causal Inference,2010
+SUB-2012-003,KW004,Institutional Theory,Theoretical Perspective,Institutions,2006
+SUB-2012-003,KW005,Resource-Based View,Theoretical Perspective,Capabilities,2006
+SUB-2012-003,KW006,Attention-Based View,Theoretical Perspective,Cognition,2010
+SUB-2014-001,KW009,Digital Platforms,Topic Areas,Technology,2010
+SUB-2014-001,KW011,Leadership,Topic Areas,Leadership,2006
+SUB-2014-001,KW012,Mergers & Acquisitions,Topic Areas,Corporate Strategy,2006
+SUB-2016-007,KW002,Quantitative Methods,Research Methods,Quantitative,2006
+SUB-2016-007,KW008,Innovation,Topic Areas,New Product Development,2006
+SUB-2016-007,KW014,Organizational Change,Topic Areas,Change,2006
+SUB-2016-007,KW015,AI and Analytics,Topic Areas,Technology,2020
+SUB-2017-002,KW004,Institutional Theory,Theoretical Perspective,Institutions,2006
+SUB-2017-002,KW009,Digital Platforms,Topic Areas,Technology,2010
+SUB-2017-002,KW012,Mergers & Acquisitions,Topic Areas,Corporate Strategy,2006
+SUB-2018-005,KW001,Qualitative Methods,Research Methods,Qualitative,2006
+SUB-2018-005,KW007,Teams,Topic Areas,Workgroups,2006
+SUB-2018-005,KW012,Mergers & Acquisitions,Topic Areas,Corporate Strategy,2006
+SUB-2018-005.R1,KW001,Qualitative Methods,Research Methods,Qualitative,2006
+SUB-2018-005.R1,KW007,Teams,Topic Areas,Workgroups,2006
+SUB-2018-005.R1,KW012,Mergers & Acquisitions,Topic Areas,Corporate Strategy,2006
+SUB-2018-005.R2,KW001,Qualitative Methods,Research Methods,Qualitative,2006
+SUB-2018-005.R2,KW007,Teams,Topic Areas,Workgroups,2006
+SUB-2018-005.R2,KW012,Mergers & Acquisitions,Topic Areas,Corporate Strategy,2006
+SUB-2019-004,KW003,Field Experiments,Research Methods,Causal Inference,2010
+SUB-2019-004,KW004,Institutional Theory,Theoretical Perspective,Institutions,2006
+SUB-2019-004,KW006,Attention-Based View,Theoretical Perspective,Cognition,2010
+SUB-2019-004,KW007,Teams,Topic Areas,Workgroups,2006
+SUB-2019-004,KW010,Sustainability,Topic Areas,Environmental Sustainability,2010
+SUB-2019-004,KW015,AI and Analytics,Topic Areas,Technology,2020
+SUB-2019-004.R1,KW003,Field Experiments,Research Methods,Causal Inference,2010
+SUB-2019-004.R1,KW004,Institutional Theory,Theoretical Perspective,Institutions,2006
+SUB-2019-004.R1,KW006,Attention-Based View,Theoretical Perspective,Cognition,2010
+SUB-2019-004.R1,KW007,Teams,Topic Areas,Workgroups,2006
+SUB-2019-004.R1,KW010,Sustainability,Topic Areas,Environmental Sustainability,2010
+SUB-2019-004.R1,KW015,AI and Analytics,Topic Areas,Technology,2020
+SUB-2020-008,KW003,Field Experiments,Research Methods,Causal Inference,2010
+SUB-2020-008,KW006,Attention-Based View,Theoretical Perspective,Cognition,2010
+SUB-2020-008,KW007,Teams,Topic Areas,Workgroups,2006
+SUB-2020-008,KW008,Innovation,Topic Areas,New Product Development,2006
+SUB-2020-008,KW011,Leadership,Topic Areas,Leadership,2006
+SUB-2020-008,KW014,Organizational Change,Topic Areas,Change,2006
+SUB-2021-010,KW001,Qualitative Methods,Research Methods,Qualitative,2006
+SUB-2021-010,KW010,Sustainability,Topic Areas,Environmental Sustainability,2010
+SUB-2021-010,KW014,Organizational Change,Topic Areas,Change,2006
+SUB-2021-010.R1,KW001,Qualitative Methods,Research Methods,Qualitative,2006
+SUB-2021-010.R1,KW010,Sustainability,Topic Areas,Environmental Sustainability,2010
+SUB-2021-010.R1,KW014,Organizational Change,Topic Areas,Change,2006

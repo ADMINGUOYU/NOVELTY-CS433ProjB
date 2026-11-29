@@ -1,0 +1,253 @@
+submissionId,reviewerPersonId,customQuestionId,questionText,questionStatus,answerType,customAnswer_answerId,customAnswer_answerStatus,customAnswer_answerName,customAnswer_answerText
+SUB-2010-009,5045,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2010-009,5045,102,Methodological rigor,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009,5045,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009,5045,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009,5045,105,Clarity of exposition,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009,5045,106,Transparency of methods,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2010-009,5046,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2010-009,5046,102,Methodological rigor,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009,5046,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009,5046,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009,5046,105,Clarity of exposition,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009,5046,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009,5047,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009,5047,102,Methodological rigor,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009,5047,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009,5047,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009,5047,105,Clarity of exposition,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009,5047,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009.R1,5050,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2010-009.R1,5050,102,Methodological rigor,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2010-009.R1,5050,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2010-009.R1,5050,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009.R1,5050,105,Clarity of exposition,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2010-009.R1,5050,106,Transparency of methods,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2010-009.R1,5051,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2010-009.R1,5051,102,Methodological rigor,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009.R1,5051,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2010-009.R1,5051,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009.R1,5051,105,Clarity of exposition,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2010-009.R1,5051,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009.R1,5052,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2010-009.R1,5052,102,Methodological rigor,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2010-009.R1,5052,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2010-009.R1,5052,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2010-009.R1,5052,105,Clarity of exposition,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2010-009.R1,5052,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2011-006,5028,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2011-006,5028,102,Methodological rigor,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006,5028,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006,5028,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006,5028,105,Clarity of exposition,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006,5028,106,Transparency of methods,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2011-006,5029,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2011-006,5029,102,Methodological rigor,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006,5029,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006,5029,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006,5029,105,Clarity of exposition,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006,5029,106,Transparency of methods,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006,5030,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006,5030,102,Methodological rigor,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006,5030,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006,5030,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006,5030,105,Clarity of exposition,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2011-006,5030,106,Transparency of methods,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006.R1,5032,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2011-006.R1,5032,102,Methodological rigor,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006.R1,5032,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006.R1,5032,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2011-006.R1,5032,105,Clarity of exposition,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2011-006.R1,5032,106,Transparency of methods,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2011-006.R1,5033,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2011-006.R1,5033,102,Methodological rigor,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006.R1,5033,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006.R1,5033,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006.R1,5033,105,Clarity of exposition,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006.R1,5033,106,Transparency of methods,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2011-006.R1,5034,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006.R1,5034,102,Methodological rigor,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2011-006.R1,5034,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2011-006.R1,5034,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2011-006.R1,5034,105,Clarity of exposition,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2011-006.R1,5034,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2012-003,5002,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2012-003,5002,102,Methodological rigor,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2012-003,5002,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2012-003,5002,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2012-003,5002,105,Clarity of exposition,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2012-003,5002,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2012-003,5003,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2012-003,5003,102,Methodological rigor,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2012-003,5003,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2012-003,5003,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2012-003,5003,105,Clarity of exposition,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2012-003,5003,106,Transparency of methods,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2012-003,5004,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2012-003,5004,102,Methodological rigor,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2012-003,5004,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2012-003,5004,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2012-003,5004,105,Clarity of exposition,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2012-003,5004,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2016-007,5037,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2016-007,5037,102,Methodological rigor,ACTIVE,TYPE_RADIO,1,ACTIVE,Completely inadequate,Completely inadequate
+SUB-2016-007,5037,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2016-007,5037,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2016-007,5037,105,Clarity of exposition,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2016-007,5037,106,Transparency of methods,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2016-007,5038,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2016-007,5038,102,Methodological rigor,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2016-007,5038,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2016-007,5038,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,1,ACTIVE,Completely inadequate,Completely inadequate
+SUB-2016-007,5038,105,Clarity of exposition,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2016-007,5038,106,Transparency of methods,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2016-007,5039,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2016-007,5039,102,Methodological rigor,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2016-007,5039,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2016-007,5039,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2016-007,5039,105,Clarity of exposition,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2016-007,5039,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005,5015,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2018-005,5015,102,Methodological rigor,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005,5015,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2018-005,5015,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005,5015,105,Clarity of exposition,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2018-005,5015,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005,5016,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2018-005,5016,102,Methodological rigor,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2018-005,5016,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2018-005,5016,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005,5016,105,Clarity of exposition,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2018-005,5016,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005,5017,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005,5017,102,Methodological rigor,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005,5017,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2018-005,5017,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2018-005,5017,105,Clarity of exposition,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2018-005,5017,106,Transparency of methods,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2018-005.R1,5019,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005.R1,5019,102,Methodological rigor,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2018-005.R1,5019,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2018-005.R1,5019,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2018-005.R1,5019,105,Clarity of exposition,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2018-005.R1,5019,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005.R1,5020,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2018-005.R1,5020,102,Methodological rigor,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2018-005.R1,5020,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2018-005.R1,5020,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005.R1,5020,105,Clarity of exposition,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2018-005.R1,5020,106,Transparency of methods,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2018-005.R1,5021,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2018-005.R1,5021,102,Methodological rigor,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2018-005.R1,5021,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005.R1,5021,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005.R1,5021,105,Clarity of exposition,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005.R1,5021,106,Transparency of methods,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2018-005.R2,5024,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2018-005.R2,5024,102,Methodological rigor,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2018-005.R2,5024,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005.R2,5024,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005.R2,5024,105,Clarity of exposition,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2018-005.R2,5024,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005.R2,5025,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005.R2,5025,102,Methodological rigor,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2018-005.R2,5025,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2018-005.R2,5025,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2018-005.R2,5025,105,Clarity of exposition,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2018-005.R2,5025,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005.R2,5026,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2018-005.R2,5026,102,Methodological rigor,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2018-005.R2,5026,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005.R2,5026,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005.R2,5026,105,Clarity of exposition,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2018-005.R2,5026,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2019-004,5006,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2019-004,5006,102,Methodological rigor,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2019-004,5006,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2019-004,5006,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2019-004,5006,105,Clarity of exposition,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2019-004,5006,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2019-004,5007,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2019-004,5007,102,Methodological rigor,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2019-004,5007,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2019-004,5007,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2019-004,5007,105,Clarity of exposition,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2019-004,5007,106,Transparency of methods,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2019-004,5008,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2019-004,5008,102,Methodological rigor,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2019-004,5008,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2019-004,5008,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2019-004,5008,105,Clarity of exposition,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2019-004,5008,106,Transparency of methods,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2019-004.R1,5010,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2019-004.R1,5010,102,Methodological rigor,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2019-004.R1,5010,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2019-004.R1,5010,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2019-004.R1,5010,105,Clarity of exposition,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2019-004.R1,5010,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2019-004.R1,5011,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2019-004.R1,5011,102,Methodological rigor,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2019-004.R1,5011,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2019-004.R1,5011,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2019-004.R1,5011,105,Clarity of exposition,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2019-004.R1,5011,106,Transparency of methods,ACTIVE,TYPE_RADIO,1,ACTIVE,Completely inadequate,Completely inadequate
+SUB-2019-004.R1,5012,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2019-004.R1,5012,102,Methodological rigor,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2019-004.R1,5012,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2019-004.R1,5012,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2019-004.R1,5012,105,Clarity of exposition,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2019-004.R1,5012,106,Transparency of methods,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2020-008,5041,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2020-008,5041,102,Methodological rigor,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2020-008,5041,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2020-008,5041,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2020-008,5041,105,Clarity of exposition,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2020-008,5041,106,Transparency of methods,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2020-008,5042,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2020-008,5042,102,Methodological rigor,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2020-008,5042,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2020-008,5042,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2020-008,5042,105,Clarity of exposition,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2020-008,5042,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2020-008,5043,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2020-008,5043,102,Methodological rigor,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2020-008,5043,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2020-008,5043,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2020-008,5043,105,Clarity of exposition,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2020-008,5043,106,Transparency of methods,ACTIVE,TYPE_RADIO,1,ACTIVE,Completely inadequate,Completely inadequate
+SUB-2021-010,5054,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2021-010,5054,102,Methodological rigor,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2021-010,5054,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2021-010,5054,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2021-010,5054,105,Clarity of exposition,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2021-010,5054,106,Transparency of methods,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2021-010,5055,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2021-010,5055,102,Methodological rigor,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2021-010,5055,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2021-010,5055,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2021-010,5055,105,Clarity of exposition,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2021-010,5055,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2021-010,5056,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2021-010,5056,102,Methodological rigor,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2021-010,5056,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2021-010,5056,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2021-010,5056,105,Clarity of exposition,ACTIVE,TYPE_RADIO,2,ACTIVE,Weak,Weak
+SUB-2021-010,5056,106,Transparency of methods,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2021-010.R1,5058,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2021-010.R1,5058,102,Methodological rigor,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2021-010.R1,5058,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2021-010.R1,5058,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2021-010.R1,5058,105,Clarity of exposition,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2021-010.R1,5058,106,Transparency of methods,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2021-010.R1,5059,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2021-010.R1,5059,102,Methodological rigor,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2021-010.R1,5059,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2021-010.R1,5059,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2021-010.R1,5059,105,Clarity of exposition,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2021-010.R1,5059,106,Transparency of methods,ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2021-010.R1,5060,101,Appropriateness for the journal,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2021-010.R1,5060,102,Methodological rigor,ACTIVE,TYPE_RADIO,3,ACTIVE,Modest,Modest
+SUB-2021-010.R1,5060,103,"Theoretical contribution (i.e. testing, creating, or extending theory)",ACTIVE,TYPE_RADIO,4,ACTIVE,Strong,Strong
+SUB-2021-010.R1,5060,104,"Interestingness, innovativeness, and novelty",ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2021-010.R1,5060,105,Clarity of exposition,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
+SUB-2021-010.R1,5060,106,Transparency of methods,ACTIVE,TYPE_RADIO,5,ACTIVE,Very Strong,Very Strong
