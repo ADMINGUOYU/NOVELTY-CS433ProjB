@@ -7,6 +7,7 @@ set -euo pipefail
 # [SETUP] ====================================
 # Select the base interpreter by command name or full path; an environment override takes precedence
 PYTHON="${PYTHON:-python3}"
+NUM_THREADS="${NUM_THREADS:-1}"
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 MEMORY_GIB=2
 # ============================================
@@ -19,7 +20,7 @@ if [ "${1:-}" = "--experiment" ]; then
     case "${2:-}" in
         remote_novelty_correlation)
             shift 2
-            export PYTHON
+            export PYTHON NUM_THREADS
             exec bash models/v0_naive_predictor/experiments/remote_novelty_correlation.sh "$@"
             ;;
         *)
@@ -29,7 +30,8 @@ if [ "${1:-}" = "--experiment" ]; then
     esac
 fi
 
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export NUM_THREADS
+export OPENBLAS_NUM_THREADS="$NUM_THREADS" OMP_NUM_THREADS="$NUM_THREADS" MKL_NUM_THREADS="$NUM_THREADS"
 export PYTHON PYTHONNOUSERSITE=1
 if [ -f "$ROOT/bundle_manifest.json" ]; then
     # Verification is standard-library-only and happens before dependency installation.

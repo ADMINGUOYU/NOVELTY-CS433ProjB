@@ -21,12 +21,8 @@ DEFAULTS = {
 import argparse
 import csv
 import json
-import os
 from pathlib import Path
 
-# Limit numerical threads before loading numerical libraries.
-for variable in ['OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS']:
-    os.environ[variable] = '1'
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')

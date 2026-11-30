@@ -6,6 +6,7 @@ set -euo pipefail
 
 # [SETUP] ===============================================================
 PYTHON="${PYTHON:-python3}"
+NUM_THREADS="${NUM_THREADS:-1}"
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd)"
 CONFIG="./run_config.json"
 RESULTS_ROOT="./results"
@@ -19,7 +20,8 @@ SEED=42
 # [Main] Prepare the remote environment and launch this experiment
 cd "$ROOT"
 export PYTHON PYTHONNOUSERSITE=1
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export NUM_THREADS
+export OPENBLAS_NUM_THREADS="$NUM_THREADS" OMP_NUM_THREADS="$NUM_THREADS" MKL_NUM_THREADS="$NUM_THREADS"
 if [ -f "$ROOT/bundle_manifest.json" ]; then
     "$PYTHON" -m utility.packer --verify "$ROOT"
 fi
