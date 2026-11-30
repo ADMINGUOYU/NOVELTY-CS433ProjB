@@ -17,7 +17,7 @@ from dataset.submissions.dataset import SubmissionDataset
 from dataset.openalex_dataset.process_openalex import process
 from utility.database import Database
 from utility.dates import date_string
-from utility.packer import copy_paths, pack_run, write_manifest, verify_manifest
+from utility.packer import copy_paths, pack_run, files_by_extension, write_manifest, verify_manifest
 
 # [Class] Shared retrieval fixtures and assertions
 class RetrievalTests(unittest.TestCase):
@@ -116,10 +116,16 @@ class DataAndPackingTests(unittest.TestCase):
             source.mkdir()
             (source / 'file.txt').write_text('portable')
             (source / 'run.sh').write_text('CORPUS=original.csv\n')
+            (source / 'nested').mkdir()
+            (source / 'nested/experiment.sh').write_text('VALUE=1\n')
+            (source / 'folder.sh').mkdir()
             copy_paths([(source, root / 'destination')])
-            write_manifest(root / 'destination', editable_files = ['run.sh'])
+            editable = files_by_extension(root / 'destination', '.sh')
+            self.assertEqual(editable, [Path('nested/experiment.sh'), Path('run.sh')])
+            write_manifest(root / 'destination', editable_files = editable)
             copy_paths([(root / 'destination', root / 'moved')])
             (root / 'moved/run.sh').write_text('CORPUS=changed.csv\n')
+            (root / 'moved/nested/experiment.sh').write_text('VALUE=2\n')
             verify_manifest(root / 'moved')
             (root / 'moved/file.txt').write_text('changed')
             with self.assertRaises(ValueError):

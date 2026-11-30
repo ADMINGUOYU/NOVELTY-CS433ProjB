@@ -1,5 +1,5 @@
 # file: remote_pipeline.py
-# Score private submissions locally without adding them to prior art.
+# Score private submissions locally without adding them to prior art
 # run with `python -m models.v0_naive_predictor.remote_pipeline`
 
 # import for type hinting
@@ -41,7 +41,7 @@ def run(arguments: argparse.Namespace) -> Path:
     database = Database(root / config['database'], readonly = True, chunk_size = config['chunk_size'])
     try:
         if database.get_metadata('encoder_fingerprint') != encoder.fingerprint:
-            raise ValueError('Database and encoder fingerprints differ; rebuild the reference database.')
+            raise ValueError('Database and encoder fingerprints differ; use a matching local result bundle.')
         if database.get_metadata('public_only') is not True:
             raise ValueError('The database is not marked as public-only.')
         predictor = NoveltyPredictor(database, config['top_k'], config['decay_per_year'])
@@ -91,7 +91,7 @@ def run(arguments: argparse.Namespace) -> Path:
 # [Main] Parse arguments and start the pipeline
 # Entry point
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description = 'Score private submissions locally against public prior art.')
+    parser = argparse.ArgumentParser(description = 'v0_naive_predictor remote')
     parser.add_argument('--config', type = Path)
     parser.add_argument('--submissions', type = Path, required = True)
     parser.add_argument('--texts', type = Path, required = True)
