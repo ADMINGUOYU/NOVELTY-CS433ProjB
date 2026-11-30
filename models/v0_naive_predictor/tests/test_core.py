@@ -80,6 +80,25 @@ class DataAndPackingTests(unittest.TestCase):
             np.testing.assert_array_equal(values, encoder.graph.call_args.args[0][name])
         self.assertAlmostEqual(float(np.linalg.norm(first)), 1.0)
 
+    # [Function] Match the upstream handling of journal names and missing text
+    def test_upstream_tokenisation(self) -> None:
+        encoder = Encoder.__new__(Encoder)
+        encoder.dimension = 1024
+        encoder.preprocessing = {'title_length': 32, 'abstract_length': 256, 'doc_type': 'Journal'}
+        encoder.vocabulary = {'text': {'[UNK]': 1, '[NONE]': 2, 'novelty': 3, 'research': 4},
+                              'journal': {'[UNK]': 1, '[NONE]': 2, 'science & society': 7},
+                              'doc_type': {'Journal': 3}}
+        encoder.graph = Mock(return_value = np.ones((1, 1024), dtype = np.float32))
+        encoder.graph.manifest = {'embedding_output': 'layer_norm_3'}
+        encoder.encode([{'title': 'NOVELTY: research!', 'abstract': '', 'journal': 'Science & Society'}])
+        inputs = encoder.graph.call_args.args[0]
+        np.testing.assert_array_equal(inputs['paper_title_ids'][0, :4], [3, 4, 0, 0])
+        np.testing.assert_array_equal(inputs['abstract_ids'][0, :3], [2, 0, 0])
+        np.testing.assert_array_equal(inputs['journal_id'], [[7]])
+        np.testing.assert_array_equal(inputs['doc_type_id'], [[3]])
+        encoder.encode([{'title': '', 'abstract': '', 'journal': None}])
+        np.testing.assert_array_equal(encoder.graph.call_args.args[0]['journal_id'], [[2]])
+
     # [Function] Compare NumPy inference with a small hand-calculated example
     def test_numpy_graph_known_weights(self) -> None:
         # Compare NumPy inference with a small hand-calculated example
