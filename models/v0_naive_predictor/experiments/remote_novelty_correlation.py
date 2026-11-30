@@ -23,7 +23,6 @@ import csv
 import json
 import os
 from pathlib import Path
-import shlex
 
 # Limit numerical threads before loading numerical libraries.
 for variable in ['OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS']:
@@ -37,63 +36,48 @@ from dataset.submissions.dataset import SubmissionDataset
 from models.v0_naive_predictor.modules.encoder import Encoder
 from models.v0_naive_predictor.runtime import create_run, limit_memory, memory_report, write_json
 from utility.logging import log
-from utility.packer import copy_paths, verify_manifest
 
 
 # [Main] Encode submissions, fit PCA, then compare coordinates with their labels
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description = 'Correlate submission embeddings with their scoreNovelty labels.')
-    parser.add_argument('--submissions', type = Path)
-    parser.add_argument('--texts', type = Path)
-    parser.add_argument('--embeddings', type = Path, help = 'Replay an experiment from its saved input.npz.')
+    parser.add_argument('--submissions', type = Path, required = True)
+    parser.add_argument('--texts', type = Path, required = True)
     for name, value in DEFAULTS.items():
         parser.add_argument('--' + name.replace('_', '-'), type = type(value), default = value)
     args = parser.parse_args()
     if min(args.components, args.batch_size, args.plot_rows) < 1:
         raise ValueError('Component, batch and plot limits must be positive.')
-    if args.embeddings is None and (args.submissions is None or args.texts is None):
-        parser.error('Provide --submissions and --texts, or a saved --embeddings archive.')
     limit_memory(args.memory_gib)
     root = Path(__file__).resolve().parents[3]
-    if (root / 'bundle_manifest.json').exists():
-        verify_manifest(root)
     out = create_run(Path(args.results_root), 'experiments/remote_novelty_correlation').resolve()
-    data_dir = out / 'data/experiments/remote_novelty_correlation'
-    data_dir.mkdir(parents = True)
-    config = None
 
     # Encode the same submission rows that provide the labels; no dictionary retrieval is needed.
-    if args.embeddings is None:
-        config = json.loads(Path(args.config).read_text())
-        if config['encoder'] != 'openalex_numpy':
-            raise ValueError('This experiment requires the OpenAlex NumPy encoder.')
-        encoder = Encoder(root / config['encoder_assets'])
-        identifiers, labels = [], []
-        with (out / 'embedding_buffer.dat').open('wb') as buffer:
-            for batch in SubmissionDataset(args.submissions, args.texts).batches(args.batch_size):
-                vectors = encoder.encode(batch)
-                vectors.astype(np.float32).tofile(buffer)
-                # Labels are read after encoding and never enter the encoder.
-                for record in batch:
-                    identifiers.append(record['id'])
-                    try:
-                        label = float(record.get('scoreNovelty', ''))
-                    except (TypeError, ValueError):
-                        label = float('nan')
-                    labels.append(label if np.isfinite(label) else float('nan'))
-                log(f'Encoded {len(identifiers)} submissions.')
-        if not identifiers:
-            raise ValueError('No submissions were found.')
-        embeddings = np.memmap(out / 'embedding_buffer.dat', dtype = np.float32, mode = 'r',
-                               shape = (len(identifiers), encoder.dimension))
-        identifiers = np.asarray(identifiers, dtype = str)
-        labels = np.asarray(labels, dtype = np.float64)
-        del encoder
-    else:
-        with np.load(args.embeddings, allow_pickle = False) as archive:
-            embeddings = np.asarray(archive['embeddings'], dtype = np.float32)
-            identifiers = np.asarray(archive['submissionId']).astype(str)
-            labels = np.asarray(archive['scoreNovelty'], dtype = np.float64)
+    config = json.loads(Path(args.config).read_text())
+    if config['encoder'] != 'openalex_numpy':
+        raise ValueError('This experiment requires the OpenAlex NumPy encoder.')
+    encoder = Encoder(root / config['encoder_assets'])
+    identifiers, labels = [], []
+    with (out / 'embedding_buffer.dat').open('wb') as buffer:
+        for batch in SubmissionDataset(args.submissions, args.texts).batches(args.batch_size):
+            vectors = encoder.encode(batch)
+            vectors.astype(np.float32).tofile(buffer)
+            # Labels are read after encoding and never enter the encoder.
+            for record in batch:
+                identifiers.append(record['id'])
+                try:
+                    label = float(record.get('scoreNovelty', ''))
+                except (TypeError, ValueError):
+                    label = float('nan')
+                labels.append(label if np.isfinite(label) else float('nan'))
+            log(f'Encoded {len(identifiers)} submissions.')
+    if not identifiers:
+        raise ValueError('No submissions were found.')
+    embeddings = np.memmap(out / 'embedding_buffer.dat', dtype = np.float32, mode = 'r',
+                           shape = (len(identifiers), encoder.dimension))
+    identifiers = np.asarray(identifiers, dtype = str)
+    labels = np.asarray(labels, dtype = np.float64)
+    del encoder
     if embeddings.ndim != 2 or labels.ndim != 1 or identifiers.ndim != 1 or len(embeddings) != len(labels) or len(labels) != len(identifiers):
         raise ValueError('Embeddings, submission IDs and novelty labels must have aligned rows.')
     if len(embeddings) < 3 or not np.isfinite(embeddings).all():
@@ -101,7 +85,7 @@ if __name__ == '__main__':
     if len(set(identifiers)) != len(identifiers):
         raise ValueError('Submission IDs must be unique.')
     labels = np.where(np.isfinite(labels), labels, np.nan)
-    np.savez_compressed(data_dir / 'input.npz', embeddings = embeddings, submissionId = identifiers, scoreNovelty = labels)
+    np.savez_compressed(out / 'submission_embeddings.npz', embeddings = embeddings, submissionId = identifiers, scoreNovelty = labels)
     write_json(out / 'experiment_config.json', {**{key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
                                                'records': len(labels), 'labelled_records': int(np.isfinite(labels).sum()),
                                                'model': config, 'pca_preprocessing': 'Centre only; no feature standardisation.'})
@@ -214,18 +198,7 @@ if __name__ == '__main__':
                'All results, cached submission embeddings and labels are private and should remain on the supervisor machine.\n')
     (out / 'summary.txt').write_text(summary)
 
-    # Package the analysed embeddings and project layout for a standalone replay without raw texts or weights.
-    for relative in ['requirements.txt', 'utility', 'dataset', 'models/__init__.py', 'models/v0_naive_predictor']:
-        copy_paths([(root / relative, out / relative)])
-    if (root / 'wheelhouse').is_dir():
-        copy_paths([(root / 'wheelhouse', out / 'wheelhouse')])
-    replay = ['--embeddings', 'data/experiments/remote_novelty_correlation/input.npz', '--components', str(args.components),
-              '--plot-rows', str(args.plot_rows), '--seed', str(args.seed), '--memory-gib', str(args.memory_gib)]
-    (out / 'rerun.sh').write_text(
-        '#!/bin/bash\n# file: rerun.sh\n# Rerun the saved submission embedding analysis\nset -euo pipefail\n'
-        'cd "$(dirname -- "${BASH_SOURCE[0]}")"\n'
-        'exec bash models/v0_naive_predictor/experiments/remote_novelty_correlation.sh ' + shlex.join(replay) + ' "$@"\n')
-    (out / 'RUN_ME.md').write_text('# Novelty correlation experiment\n\nRun `PYTHON=python3 bash rerun.sh`. The input archive contains the analysed private submission embeddings and labels; no raw manuscript text or tagger weights are needed for replay. Dependencies install from wheelhouse when supplied, otherwise via pip. Keep this folder on the authorised machine.\n')
+    # Remove temporary storage after saving the analysis results.
     del embeddings
     if (out / 'embedding_buffer.dat').exists():
         (out / 'embedding_buffer.dat').unlink()

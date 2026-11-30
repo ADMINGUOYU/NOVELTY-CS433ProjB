@@ -17,7 +17,7 @@ from dataset.submissions.dataset import SubmissionDataset
 from dataset.openalex_dataset.process_openalex import process
 from utility.database import Database
 from utility.dates import date_string
-from utility.packer import copy_paths, write_manifest, verify_manifest
+from utility.packer import copy_paths, pack_run, write_manifest, verify_manifest
 
 # [Class] Shared retrieval fixtures and assertions
 class RetrievalTests(unittest.TestCase):
@@ -122,6 +122,44 @@ class DataAndPackingTests(unittest.TestCase):
             (root / 'moved/file.txt').write_text('changed')
             with self.assertRaises(ValueError):
                 verify_manifest(root / 'moved')
+
+    # [Function] Check project layout, remapped assets and optional files
+    def test_pack_run_layout_and_remapping(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            project = root / 'project'
+            (project / 'code').mkdir(parents = True)
+            (project / 'code/module.py').write_text('value = 1\n')
+            (project / 'files.txt').write_text('  # Comment\n\ncode/module.py\n')
+            external = root / 'external.bin'
+            external.write_bytes(b'asset')
+            run = root / 'copied run'
+            pack_run(run, 'files.txt', project_root = project,
+                     remap = {'data/weights.bin': external}, optional_files = ['wheelhouse'])
+            self.assertEqual((run / 'code/module.py').read_text(), 'value = 1\n')
+            self.assertEqual((run / 'data/weights.bin').read_bytes(), b'asset')
+            self.assertFalse((run / 'wheelhouse').exists())
+            pack_run(root / 'flat', ['code/module.py'], project_root = project, preserve_paths = False)
+            self.assertTrue((root / 'flat/module.py').is_file())
+
+    # [Function] Reject invalid layouts before any files are copied
+    def test_pack_run_invalid_layout(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name in ['a', 'b']:
+                (root / name).mkdir()
+                (root / name / 'same.txt').write_text(name)
+            run = root / 'run'
+            with self.assertRaisesRegex(ValueError, 'Overlapping'):
+                pack_run(run, ['a/same.txt', 'b/same.txt'], project_root = root, preserve_paths = False)
+            self.assertFalse(run.exists())
+            with self.assertRaises(ValueError):
+                pack_run(run, [], project_root = root, remap = {'../escape.txt': root / 'a/same.txt'})
+            with self.assertRaises(ValueError):
+                pack_run(run, ['../outside'], project_root = root)
+            with self.assertRaises(FileNotFoundError):
+                pack_run(run, ['a/same.txt', 'missing'], project_root = root)
+            self.assertFalse(run.exists())
 
 
 # [Main] Run the regression checks
