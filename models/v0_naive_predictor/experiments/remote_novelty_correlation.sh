@@ -5,18 +5,27 @@
 set -euo pipefail
 
 # [SETUP] ===============================================================
+# Environment and dependencies
 PYTHON="python3"
-NUM_THREADS="1"
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd)"
 REQUIREMENTS="./models/v0_naive_predictor/remote_requirements.txt"
 DEPENDENCY_WHEELHOUSE="./wheelhouse"
+
+# Inputs
 CONFIG="./run_config.json"
 SUBMISSIONS="./data/submissions/subs.csv"
 TEXTS="./data/submissions/sub_texts.csv"
+
+# Output
 RESULTS_ROOT="./results"
-COMPONENTS="20"
+
+# Remote execution
+NUM_THREADS="1"
 BATCH_SIZE="8"
 MEMORY_GIB="2"
+
+# Analysis and plotting
+COMPONENTS="20"
 PLOT_ROWS="5000"
 SEED="42"
 # =======================================================================
