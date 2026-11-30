@@ -115,9 +115,11 @@ class DataAndPackingTests(unittest.TestCase):
             source = root / 'source'
             source.mkdir()
             (source / 'file.txt').write_text('portable')
+            (source / 'run.sh').write_text('CORPUS=original.csv\n')
             copy_paths([(source, root / 'destination')])
-            write_manifest(root / 'destination')
+            write_manifest(root / 'destination', editable_files = ['run.sh'])
             copy_paths([(root / 'destination', root / 'moved')])
+            (root / 'moved/run.sh').write_text('CORPUS=changed.csv\n')
             verify_manifest(root / 'moved')
             (root / 'moved/file.txt').write_text('changed')
             with self.assertRaises(ValueError):

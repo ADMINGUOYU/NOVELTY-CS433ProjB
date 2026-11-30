@@ -11,6 +11,7 @@ import csv
 import json
 from pathlib import Path
 import shutil
+import shlex
 import subprocess
 import sys
 from utility.packer import file_digest
@@ -27,9 +28,17 @@ def check_bundle(bundle: Path, interpreter: str) -> dict:
     config = json.loads((bundle / 'run_config.json').read_text())
     with relocated_bundle(bundle, interpreter) as (relocated, temporary, environment):
         database_before = file_digest(relocated / config['database'])
-        completed = subprocess.run(['bash', str(relocated / 'models/v0_naive_predictor/remote_run.sh'),
-                                    '--submissions', str(relocated / 'data/data_reference/subs.csv'),
-                                    '--texts', str(relocated / 'data/data_reference/sub_texts.csv')],
+
+        launcher = relocated / 'models/v0_naive_predictor/remote_run.sh'
+        settings = {'PYTHON': interpreter, 'NUM_THREADS': '1',
+                    'SUBMISSIONS': './data/data_reference/subs.csv', 'TEXTS': './data/data_reference/sub_texts.csv',
+                    'CONFIG': './run_config.json', 'RESULTS_ROOT': './results'}
+        lines = []
+        for line in launcher.read_text().splitlines():
+            name = line.partition('=')[0]
+            lines.append(f'{name}={shlex.quote(settings[name])}' if name in settings else line)
+        launcher.write_text('\n'.join(lines) + '\n')
+        completed = subprocess.run(['bash', str(relocated / 'models/v0_naive_predictor/remote_run.sh')],
                                    cwd = temporary, env = environment, text = True, capture_output = True, timeout = 180)
         if completed.returncode:
             raise RuntimeError(completed.stdout + completed.stderr)
