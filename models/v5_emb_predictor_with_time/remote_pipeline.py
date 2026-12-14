@@ -6,6 +6,11 @@
 from __future__ import annotations
 
 # [SETUP] ====================================
+# Retrieval settings
+TOP_K = 10
+MIN_PRIOR = 50
+CHUNK_SIZE = 256
+
 # k-fold cross-validation
 FOLDS = 5
 # validation repeats
@@ -172,6 +177,8 @@ def run(args: argparse.Namespace) -> Path:
         raise ValueError('Invalid time-scale settings.')
     if not all(np.isfinite(value) and value > 0 for value in (args.learning_rate, args.weight_decay)):
         raise ValueError('Training parameters must be finite and positive.')
+    if not 1 <= args.top_k <= 10000 or args.min_prior < 1 or args.chunk_size < 1:
+        raise ValueError('Invalid retrieval, minimum-prior or database chunk setting.')
     # limit memory usage
     limit_memory(args.memory_gib)
     # check local-side integrity
@@ -194,10 +201,10 @@ def run(args: argparse.Namespace) -> Path:
     # setup encoder (using the LOCAL-saved configuration)
     encoder_info = config['encoder']
     encoder = Encoder(encoder_info['name'], root / encoder_info.get('snapshot', encoder_info.get('assets')),
-                      device = args.device, cache = root / args.cache)
+                      device = args.device, cache = root / args.cache / 'hub')
     
     # loads the database (path in configuration)
-    database = Database(root / config['database'], readonly = True, chunk_size = config['chunk_size'])
+    database = Database(root / config['database'], readonly = True, chunk_size = args.chunk_size)
     # verify that the database is public-only and uses the same encoder as the local run
     # NOTE: safe-guard that the database is not made on the private submissions
     if database.get_metadata('public_only') is not True or database.get_metadata('encoder') != encoder_info:
@@ -210,15 +217,15 @@ def run(args: argparse.Namespace) -> Path:
     if query.shape[1] != database.get_metadata('primary_dimension'):
         raise ValueError('Submission and public dictionary embedding dimensions differ.')
     # context is a 3D array of shape (submissions, top_k, embedding_dimension)
-    contexts = np.zeros((len(rows), config['top_k'], query.shape[1]), dtype = np.float32)
+    contexts = np.zeros((len(rows), args.top_k, query.shape[1]), dtype = np.float32)
     # mask is a 2D boolean array of shape (submissions, top_k) -> indicates which neighbours are valid
-    mask = np.zeros((len(rows), config['top_k']), dtype = bool)
+    mask = np.zeros((len(rows), args.top_k), dtype = bool)
     # prior_counts is a 1D array of shape (submissions,) -> indicates how many prior papers exist before the cut-off
     prior_counts = np.zeros(len(rows), dtype = np.int64)
     # neighbour_ids is a 2D array of shape (submissions, top_k) -> indicates the IDs of the retrieved neighbours
-    neighbour_ids = np.full((len(rows), config['top_k']), '', dtype = object)
+    neighbour_ids = np.full((len(rows), args.top_k), '', dtype = object)
     # neighbour_dates is a 2D array of shape (submissions, top_k) -> indicates the publication dates of the retrieved neighbours
-    neighbour_dates = np.full((len(rows), config['top_k']), '', dtype = object)
+    neighbour_dates = np.full((len(rows), args.top_k), '', dtype = object)
     # persist the retrieved neighbours for reproducibility and inspection
     evidence_path = output / 'neighbours.jsonl'
     with evidence_path.open('w', encoding = 'utf-8') as evidence:
@@ -230,7 +237,7 @@ def run(args: argparse.Namespace) -> Path:
             prior_counts[index] = database.connection.execute(
                 'SELECT COUNT(*) FROM entries WHERE publication_date < ?', (row['reference_date'],)).fetchone()[0]
             # normally query the database
-            found = database.query(query[index], top_k = config['top_k'], before = row['reference_date'])
+            found = database.query(query[index], top_k = args.top_k, before = row['reference_date'])
             # Rank by semantic similarity first, then present the selected papers in publication order
             found.sort(key = lambda item: (item['publication_date'], item['id']))
             # iterate all top-k found entries
@@ -252,9 +259,9 @@ def run(args: argparse.Namespace) -> Path:
     database.close()
 
     # Exclude records with too little prior context and persist the inputs used by this run
-    enough = prior_counts >= config['min_prior']
+    enough = prior_counts >= args.min_prior
     if not enough.all():
-        log(f'Dropped {(~enough).sum():,} submissions with fewer than {config["min_prior"]} prior papers.', 'WARNING')
+        log(f'Dropped {(~enough).sum():,} submissions with fewer than {args.min_prior} prior papers.', 'WARNING')
     rows = rows.loc[enough].reset_index(drop = True)  # drop
     # cat the prior count to the dataset table too
     rows['prior_publications'] = prior_counts[enough]
@@ -473,6 +480,9 @@ if __name__ == '__main__':
     parser.add_argument('--reviews', type = Path, required = True)
 
     parser.add_argument('--results-root', type = Path, default = RESULTS_ROOT)
+    parser.add_argument('--top-k', type = int, default = TOP_K)
+    parser.add_argument('--min-prior', type = int, default = MIN_PRIOR)
+    parser.add_argument('--chunk-size', type = int, default = CHUNK_SIZE)
     parser.add_argument('--folds', type = int, default = FOLDS)
     parser.add_argument('--repeats', type = int, default = REPEATS)
     parser.add_argument('--seed', type = int, default = SEED)
