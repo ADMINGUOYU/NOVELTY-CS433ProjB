@@ -16,6 +16,11 @@ SUBMISSIONS="path/to/submissions/subs.csv"
 TEXTS="path/to/submissions/sub_texts.csv"
 REVIEWS="path/to/submissions/rev_scoresheet.csv"
 
+# Retrieval settings
+TOP_K="10"
+MIN_PRIOR="50"
+CHUNK_SIZE="256"
+
 # k-fold cross-validation
 FOLDS="5"
 # validation repeats
@@ -62,9 +67,14 @@ cd "$ROOT"
 
 export PYTHON PYTHONNOUSERSITE=1 NUM_THREADS
 export OPENBLAS_NUM_THREADS="$NUM_THREADS" OMP_NUM_THREADS="$NUM_THREADS" MKL_NUM_THREADS="$NUM_THREADS"
-export HF_HOME="$ROOT/$CACHE_PATH"
-export HUGGINGFACE_HUB_CACHE="$HF_HOME/hub"
-export TRANSFORMERS_CACHE="$HF_HOME/transformers"
+
+# Resolve either a repository-relative or an absolute cache directory
+CACHE_PATH="$(realpath -m -- "$CACHE_PATH")"
+export HF_HOME="$CACHE_PATH"
+export HF_HUB_CACHE="$HF_HOME/hub"
+export HUGGINGFACE_HUB_CACHE="$HF_HUB_CACHE"
+export SENTENCE_TRANSFORMERS_HOME="$HF_HUB_CACHE"
+export TRANSFORMERS_CACHE="$HF_HUB_CACHE"
 export TORCH_HOME="$HF_HOME/torch"
 
 # verify the bundle integrity
@@ -85,6 +95,7 @@ fi
 # launch the remote pipeline
 exec "$ROOT/.venv/bin/python" -m models.v5_emb_predictor_with_time.remote_pipeline \
     --config "$CONFIG" --submissions "$SUBMISSIONS" --texts "$TEXTS" --reviews "$REVIEWS" \
+    --top-k "$TOP_K" --min-prior "$MIN_PRIOR" --chunk-size "$CHUNK_SIZE" \
     --results-root "$RESULTS_ROOT" --folds "$FOLDS" --repeats "$REPEATS" --seed "$SEED" \
     --components "$COMPONENTS" --width "$WIDTH" --heads "$HEADS" --layers "$LAYERS" --dropout "$DROPOUT" \
     --time-origin "$TIME_ORIGIN" --days-per-year "$DAYS_PER_YEAR" --absolute-scale "$ABSOLUTE_SCALE" \
