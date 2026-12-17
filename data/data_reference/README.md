@@ -1,7 +1,7 @@
 # Reference data
 
-> [!TIP]
-> Saved from previous repository storage
+> [!IMPORTANT]
+> All CSVs in this folder contain synthetic examples. Do not use them to report research performance or corpus coverage.
 
 `authors.csv` was recovered from its RTF wrapper;
 
