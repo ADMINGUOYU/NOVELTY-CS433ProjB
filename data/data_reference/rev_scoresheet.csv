@@ -1,0 +1,4 @@
+submissionId,reviewerPersonId,customQuestionId,questionText,questionStatus,answerType,customAnswer_answerId,customAnswer_answerStatus,customAnswer_answerName,customAnswer_answerText
+SYN-SUB-001,SYN-REVIEWER-001,SYN-QUESTION-001,"Interestingness, innovativeness, and novelty",Active,Single choice,SYN-ANSWER-003,Active,modest,
+SYN-SUB-002,SYN-REVIEWER-002,SYN-QUESTION-001,"Interestingness, innovativeness, and novelty",Active,Single choice,SYN-ANSWER-004,Active,strong,
+SYN-SUB-003,SYN-REVIEWER-003,SYN-QUESTION-001,"Interestingness, innovativeness, and novelty",Active,Single choice,SYN-ANSWER-002,Active,weak,

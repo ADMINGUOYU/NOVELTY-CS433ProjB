@@ -1,0 +1,4 @@
+submissionId,authorPersonId,isCoAuthor,isCorresponding,authorOrderNumber,authorSalutation
+SYN-SUB-001,SYN-AUTHOR-001,False,True,1,Dr
+SYN-SUB-002,SYN-AUTHOR-002,False,True,1,Dr
+SYN-SUB-003,SYN-AUTHOR-003,False,True,1,Dr

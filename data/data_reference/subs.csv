@@ -1,0 +1,4 @@
+submissionId,submissionIdLatest,submissionIdOriginal,revisionNumber,submissionType,submissionSpecialForum,submissionDate,submissionDateOriginal,decisionDate,submissionStatus.documentStatusName,submissionStatus.decisionName,decisionType,scoreNovelty
+SYN-SUB-001,SYN-SUB-001,SYN-SUB-001,0,Research Article,,2017-02-01,2017-02-01,2017-03-15,Decision completed,Reject,Reject,3
+SYN-SUB-002,SYN-SUB-002,SYN-SUB-002,0,Research Article,,2018-02-01,2018-02-01,2018-03-15,Decision completed,Reject,Reject,4
+SYN-SUB-003,SYN-SUB-003,SYN-SUB-003,0,Research Article,,2019-02-01,2019-02-01,2019-03-15,Decision completed,Reject,Reject,2

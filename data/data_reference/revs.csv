@@ -1,0 +1,4 @@
+submissionId,reviewerPersonId,reviewerAssignmentStatus,reviewerDateSelected,reviewerDateInvited,reviewerDateResponded,reviewerDateAssigned,reviewerInvitationResponse,numberOfDaysFromReviewAssignmentToCompletion,reviewerSalutation,reviewerRecommendation,commentsToEditor,commentsToAuthor,reviewRScore
+SYN-SUB-001,SYN-REVIEWER-001,Completed,2017-02-02,2017-02-03,2017-02-04,2017-02-04,Accepted,14,Dr,Reject,Synthetic reviewer comment for a fictional submission.,This invented review is provided only as a format example.,3
+SYN-SUB-002,SYN-REVIEWER-002,Completed,2018-02-02,2018-02-03,2018-02-04,2018-02-04,Accepted,14,Dr,Reject,Synthetic reviewer comment for a fictional submission.,This invented review is provided only as a format example.,4
+SYN-SUB-003,SYN-REVIEWER-003,Completed,2019-02-02,2019-02-03,2019-02-04,2019-02-04,Accepted,14,Dr,Reject,Synthetic reviewer comment for a fictional submission.,This invented review is provided only as a format example.,2

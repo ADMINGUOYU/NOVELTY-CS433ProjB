@@ -1,0 +1,4 @@
+submissionId,submissionTitle,abstractText,coverLetterText,year
+SYN-SUB-001,Synthetic study of team scheduling,This fictional example examines how teams coordinate schedules using an invented workplace scenario. It contains no observations from real participants.,This is a fictional submission supplied only to demonstrate the CSV format.,2017
+SYN-SUB-002,Synthetic study of organisational learning,"This fictional example describes knowledge sharing in an invented organisation. All organisations, observations and findings are synthetic.",This is a fictional submission supplied only to demonstrate the CSV format.,2018
+SYN-SUB-003,Synthetic study of resource allocation,This fictional example explores resource allocation using an invented management scenario. No real manuscripts or participant data are represented.,This is a fictional submission supplied only to demonstrate the CSV format.,2019
